@@ -51,4 +51,5 @@
 - [x] Contact.tsx: editorial style with split layout
 - [x] Flyer.tsx: editorial style scroll-through sections
 - [x] Inspect the restored GotM Digital archive and record the new site as the authoritative reference for future edits
-- [ ] Migrate the restored GotM Digital archive into the active project and verify the new site baseline
+- [x] Migrate the restored GotM Digital archive into the active project and verify the new site baseline
+- [x] Fix restored mobile navigation so desktop links are replaced by the menu control at narrow widths

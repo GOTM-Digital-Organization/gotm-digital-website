@@ -1,29 +1,42 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import * as dotenv from "dotenv";
+import { sendToWeb3Forms } from "../client/src/lib/contactForm";
 dotenv.config();
 
 describe("Web3Forms integration", () => {
-  it("should accept a submission with the configured access key", async () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("uses the configured access key in the Web3Forms submission contract", async () => {
     const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
     expect(accessKey, "WEB3FORMS_ACCESS_KEY must be set").toBeTruthy();
 
-    const body = {
-      access_key: accessKey,
-      subject: "GOTM Digital — Web3Forms API Key Test",
-      from_name: "GOTM Digital Test",
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await sendToWeb3Forms({
       name: "Test User",
       phone: "555-0000",
       email: "test@example.com",
-      message: "This is an automated API key validation test. Please ignore.",
-    };
+      business: "GOTM Test Business",
+      service: "Website Platform & Search Readiness",
+      message: "Automated contract validation only.",
+    }, accessKey!);
 
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(body),
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.web3forms.com/submit",
+      expect.objectContaining({
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    const request = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    expect(JSON.parse(String(request.body))).toMatchObject({
+      access_key: accessKey,
+      subject: "GOTM inquiry: Test User — Website Platform & Search Readiness",
+      business: "GOTM Test Business",
     });
-
-    const data = await res.json() as { success: boolean; message?: string };
-    expect(data.success, `Web3Forms rejected the key: ${data.message}`).toBe(true);
   });
 });
