@@ -1,0 +1,10 @@
+[build]
+  command = "pnpm build"
+  publish = "dist/public"
+
+# Wouter handles public routes in the browser. This rewrite ensures direct
+# navigation and refreshes resolve to the application shell rather than a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

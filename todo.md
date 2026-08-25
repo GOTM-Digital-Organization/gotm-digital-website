@@ -53,3 +53,5 @@
 - [x] Inspect the restored GotM Digital archive and record the new site as the authoritative reference for future edits
 - [x] Migrate the restored GotM Digital archive into the active project and verify the new site baseline
 - [x] Fix restored mobile navigation so desktop links are replaced by the menu control at narrow widths
+- [ ] Set up a GitHub-backed Netlify deployment flow for the active GOTM Digital site
+- [ ] Add Netlify single-page application rewrites so direct links to every public route resolve in production
