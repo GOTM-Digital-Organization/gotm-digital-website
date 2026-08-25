@@ -50,3 +50,5 @@
 - [x] Portfolio.tsx: editorial style with large client cards and full-bleed imagery
 - [x] Contact.tsx: editorial style with split layout
 - [x] Flyer.tsx: editorial style scroll-through sections
+- [x] Inspect the restored GotM Digital archive and record the new site as the authoritative reference for future edits
+- [ ] Migrate the restored GotM Digital archive into the active project and verify the new site baseline
